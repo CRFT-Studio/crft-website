@@ -1,4 +1,4 @@
-/** Permanent redirects from the old crft.studio/lookup URLs onto www.crftlookup.com. */
+/** Permanent redirects for CRFT Studio pages moved to www.crftlookup.com. */
 
 const ORIGIN = "https://www.crftlookup.com";
 
@@ -64,6 +64,9 @@ export function lookupRedirects() {
   const add = (from, to) => {
     redirects[from] = { status: 301, destination: to };
   };
+
+  const comparisonPost = "/blog/crft-lookup-vs-builtwith-vs-wappalyzer";
+  add(comparisonPost, `${ORIGIN}${comparisonPost}`);
 
   add("/lookup", `${ORIGIN}/lookup`);
   // Public scanner duplicate. The new report UI lives at /dashboard/report

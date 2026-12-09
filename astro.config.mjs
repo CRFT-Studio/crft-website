@@ -16,8 +16,9 @@ import react from "@astrojs/react";
 import { lookupRedirects } from "./src/lib/lookup-redirects.mjs";
 
 const SITE = "https://www.crft.studio";
+const redirects = lookupRedirects();
 
-// Private, utility, or relocated routes. Prefix match so nested paths drop too.
+// Private, utility, or relocated route trees. Prefix match so nested paths drop too.
 const NON_INDEXABLE_PREFIXES = [
   "/proposal",
   "/audit/requests",
@@ -31,7 +32,7 @@ const NON_INDEXABLE_PREFIXES = [
 
 function isIndexablePath(pathname) {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return !NON_INDEXABLE_PREFIXES.some(
+  return !Object.hasOwn(redirects, path) && !NON_INDEXABLE_PREFIXES.some(
     (prefix) => path === prefix || path.startsWith(`${prefix}/`),
   );
 }
@@ -55,7 +56,7 @@ export default defineConfig({
   output: "static",
   adapter: vercel(),
   trailingSlash: "never",
-  redirects: lookupRedirects(),
+  redirects,
 
   vite: {
     plugins: [tailwindcss()]
